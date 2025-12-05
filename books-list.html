@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books - BookVerse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar (same as index) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book"></i>
+                <span>BookVerse</span>
+            </a>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search books, authors...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#categories">Categories</a></li>
+                <li><a href="index.html#bestsellers">Bestsellers</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="wishlist-icon" id="wishlistIcon" title="Wishlist">
+                    <i class="far fa-heart"></i>
+                    <span class="wishlist-count">0</span>
+                </button>
+                <button class="cart-icon" id="cartIcon" title="Shopping Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <a href="login.html" class="login-btn">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container books-page-container">
+        <h1 style="margin-bottom: 40px; font-size: 28px;">Browse Our Collection</h1>
+        
+        <div class="books-layout">
+            <!-- Filters Sidebar -->
+            <aside class="filters-panel">
+                <h3 style="margin-bottom: 20px; font-size: 18px;">Filters</h3>
+
+                <!-- Category Filter -->
+                <div class="filter-section">
+                    <h4>Category</h4>
+                    <div class="filter-option">
+                        <input type="checkbox" id="cat-all" value="all" checked>
+                        <label for="cat-all">All Categories</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="cat-fiction" value="fiction" class="category-filter">
+                        <label for="cat-fiction">Fiction</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="cat-non-fiction" value="non-fiction" class="category-filter">
+                        <label for="cat-non-fiction">Non-Fiction</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="cat-self-help" value="self-help" class="category-filter">
+                        <label for="cat-self-help">Self-Help</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="cat-mystery" value="mystery" class="category-filter">
+                        <label for="cat-mystery">Mystery & Thriller</label>
+                    </div>
+                </div>
+
+                <!-- Price Filter -->
+                <div class="filter-section">
+                    <h4>Price Range</h4>
+                    <div class="price-range">
+                        <input type="number" id="priceMin" placeholder="Min" min="0" value="0">
+                        <span>-</span>
+                        <input type="number" id="priceMax" placeholder="Max" min="0" value="100">
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 12px;" id="applyPriceFilter">Apply</button>
+                </div>
+
+                <!-- Rating Filter -->
+                <div class="filter-section">
+                    <h4>Rating</h4>
+                    <div class="filter-option">
+                        <input type="checkbox" id="rating-5" value="5" class="rating-filter">
+                        <label for="rating-5">
+                            <i class="fas fa-star"></i> 5 Stars
+                        </label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="rating-4" value="4" class="rating-filter">
+                        <label for="rating-4">
+                            <i class="fas fa-star"></i> 4+ Stars
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Stock Filter -->
+                <div class="filter-section">
+                    <h4>Stock Status</h4>
+                    <div class="filter-option">
+                        <input type="checkbox" id="stock-in" checked class="stock-filter">
+                        <label for="stock-in">In Stock</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="stock-out" class="stock-filter">
+                        <label for="stock-out">Out of Stock</label>
+                    </div>
+                </div>
+
+                <!-- Clear Filters -->
+                <button class="btn btn-secondary" style="width: 100%; margin-top: 20px;" id="clearFilters">Clear All Filters</button>
+            </aside>
+
+            <!-- Books Content -->
+            <div class="books-content">
+                <!-- Header with Sorting -->
+                <div class="books-header">
+                    <span class="books-count">Showing <strong id="booksCount">0</strong> books</span>
+                    <select class="sort-dropdown" id="sortDropdown">
+                        <option value="default">Sort By</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Rating: High to Low</option>
+                        <option value="newest">Newest First</option>
+                        <option value="popularity">Most Popular</option>
+                    </select>
+                </div>
+
+                <!-- Books Grid -->
+                <div class="books-display" id="booksGrid">
+                    <!-- Books will be loaded here -->
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="pagination">
+                    <!-- Pagination buttons will be added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>Shopping Cart</h3>
+                <button class="close-btn" id="closeCart"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p class="empty-cart">Your cart is empty</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button class="btn btn-primary btn-full" id="checkoutBtn">Proceed to Checkout</button>
+                <button class="btn btn-secondary btn-full" id="continueShopping">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Results Modal -->
+    <div class="modal" id="searchModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>Search Results</h3>
+                <button class="close-btn" id="closeSearch"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="search-results" id="searchResults">
+                <p>No results found</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/books-list.js"></script>
+</body>
+</html>

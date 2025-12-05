@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist - BookVerse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book"></i>
+                <span>BookVerse</span>
+            </a>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search books, authors...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="books-list.html">Browse</a></li>
+            </ul>
+            <div class="nav-icons">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="cart-icon" id="cartIcon" title="Shopping Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Wishlist Container -->
+    <div class="container" style="padding: 40px 0; min-height: calc(100vh - 300px);">
+        <h1 style="margin-bottom: 40px;">
+            <i class="fas fa-heart" style="color: var(--primary-color);">  </i>My Wishlist
+        </h1>
+
+        <div id="wishlistContent">
+            <!-- Will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>About BookVerse</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Policies</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for updates</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button class="btn btn-small">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BookVerse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTheme();
+            updateCartUI();
+            displayWishlist();
+            setupListeners();
+        });
+
+        function setupListeners() {
+            document.getElementById('hamburger')?.addEventListener('click', toggleMenu);
+            document.getElementById('searchBtn')?.addEventListener('click', performSearch);
+            document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
+            document.getElementById('cartIcon')?.addEventListener('click', () => {
+                window.location.href = 'checkout.html';
+            });
+        }
+
+        function displayWishlist() {
+            const content = document.getElementById('wishlistContent');
+            
+            if (window.bookStore.wishlist.length === 0) {
+                content.innerHTML = `
+                    <div style="text-align: center; padding: 60px 20px;">
+                        <i class="fas fa-heart" style="font-size: 48px; color: var(--text-light); margin-bottom: 20px; opacity: 0.5;"></i>
+                        <h2>Your wishlist is empty</h2>
+                        <p style="color: var(--text-light); margin: 16px 0;">Add books to your wishlist to save them for later</p>
+                        <a href="books-list.html" class="btn btn-primary">Browse Books</a>
+                    </div>
+                `;
+                return;
+            }
+
+            const wishlistBooks = window.bookStore.wishlist
+                .map(id => window.bookStore.getBookById(id))
+                .filter(book => book);
+
+            const html = `
+                <div class="books-grid">
+                    ${wishlistBooks.map(book => createBookCard(book)).join('')}
+                </div>
+            `;
+
+            content.innerHTML = html;
+        }
+
+        function createBookCard(book) {
+            return `
+                <div class="book-card">
+                    <div class="book-image">
+                        <img src="${book.image}" alt="${book.title}">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">${book.title}</h3>
+                        <p class="book-author">${book.author}</p>
+                        <div class="book-price">
+                            <span class="current">$${book.price.toFixed(2)}</span>
+                        </div>
+                        <div class="book-actions">
+                            <button class="btn-add-cart" onclick="window.bookStore.addToCart(${book.id})">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn-wishlist active" onclick="removeFromWishlist(${book.id})">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function removeFromWishlist(id) {
+            window.bookStore.toggleWishlist(id);
+            displayWishlist();
+            updateCartUI();
+        }
+
+        function toggleMenu() {
+            document.getElementById('hamburger')?.classList.toggle('active');
+            document.getElementById('navLinks')?.classList.toggle('active');
+        }
+
+        function performSearch() {
+            alert('Search functionality');
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('bookverse_theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        }
+
+        function loadTheme() {
+            const theme = localStorage.getItem('bookverse_theme') || 'light';
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+        }
+
+        function updateCartUI() {
+            const cartCount = document.querySelector('.cart-count');
+            if (cartCount) {
+                cartCount.textContent = window.bookStore.cart.reduce((total, item) => total + item.quantity, 0);
+            }
+        }
+    </script>
+</body>
+</html>
